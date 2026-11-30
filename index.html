@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <meta
+      name="description"
+      content="Book trusted car and bike servicing at your doorstep with Online Mechanic."
+    />
+    <title>Online Mechanic — Vehicle care, made easy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Online Mechanic home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M20.9 5.2a8.3 8.3 0 0 0-9.6 10.7L4.1 23a3.1 3.1 0 1 0 4.4 4.4l7.1-7.2a8.3 8.3 0 0 0 10.7-9.6l-4.8 4.8-4.7-1.2-1.2-4.7 5.3-4.3Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span>Online Mechanic<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#why-online-mechanic">Why Online Mechanic</a>
+        <a href="mechanic.html">Mechanic hub</a>
+      </nav>
+      <a class="header-cta" href="#book">Book a service <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR NEIGHBOURHOOD GARAGE, ONLINE</div>
+          <h1>Goodbye garage hunt.<br />Hello <span>great car days.</span></h1>
+          <p class="hero-description">
+            Expert car and bike care, right at your doorstep. Book a trusted mechanic in minutes and get back to your day.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#book">Book a service <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="social-proof">
+            <div class="avatar-stack" aria-hidden="true">
+              <span class="avatar avatar-one">A</span>
+              <span class="avatar avatar-two">R</span>
+              <span class="avatar avatar-three">M</span>
+              <span class="avatar avatar-four">S</span>
+            </div>
+            <div><strong>4.9/5</strong><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><small>Loved by 2,000+ riders & drivers</small></div>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Illustration of a mechanic servicing a car">
+          <div class="art-sun"></div>
+          <div class="art-label"><span class="status-pulse"></span> YOUR CAR, IN GOOD HANDS</div>
+          <div class="art-road"></div>
+          <svg class="car-illustration" viewBox="0 0 640 360" role="img" aria-hidden="true">
+            <ellipse cx="327" cy="292" rx="246" ry="25" fill="#192E28" opacity=".12" />
+            <path d="M112 218c8-26 20-45 44-56l80-37c20-9 49-16 78-16h91c34 0 58 11 80 36l46 55 42 13c12 4 20 15 20 28v29H85v-25c0-14 10-25 27-27Z" fill="#E9A43B" />
+            <path d="m253 134-76 35c-15 7-22 20-29 40h139v-76h-34Z" fill="#D6F0E7" />
+            <path d="M307 133h93c25 0 43 9 61 29l39 47H307v-76Z" fill="#D6F0E7" />
+            <path d="M87 244h511v27H87z" fill="#E8892F" />
+            <path d="M103 220h43v19h-47l4-19Z" fill="#FFF1C9" />
+            <path d="M553 218h27c10 0 18 7 20 17l2 5h-49v-22Z" fill="#FFF1C9" />
+            <path d="M193 252a43 43 0 1 0 86 0 43 43 0 0 0-86 0ZM435 252a43 43 0 1 0 86 0 43 43 0 0 0-86 0Z" fill="#21302B" />
+            <circle cx="236" cy="252" r="20" fill="#F6F7F4" />
+            <circle cx="478" cy="252" r="20" fill="#F6F7F4" />
+            <path d="M308 135v77h-19v-77h19Z" fill="#B9D7CC" />
+            <path d="M231 99h131" stroke="#1D4439" stroke-width="8" stroke-linecap="round" />
+            <circle cx="229" cy="98" r="13" fill="#EEB44D" />
+            <path d="M231 99v27" stroke="#1D4439" stroke-width="8" stroke-linecap="round" />
+          </svg>
+          <div class="art-note"><span class="note-icon">✓</span><span><strong>Mechanics you can trust</strong><small>Background checked. Customer loved.</small></span></div>
+          <div class="art-sparkle sparkle-one">✳</div>
+          <div class="art-sparkle sparkle-two">✦</div>
+        </div>
+        <div class="hero-bottom">
+          <span><span class="mini-check">✓</span> Free pickup & drop</span>
+          <span><span class="mini-check">✓</span> Upfront pricing</span>
+          <span><span class="mini-check">✓</span> 30-day service warranty</span>
+        </div>
+      </section>
+
+      <section class="booking-section section-wrap" id="book">
+        <div class="section-heading">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> LET'S GET YOU ROLLING</div>
+          <h2>Book your service<span class="brand-dot">.</span></h2>
+          <p>Tell us a little about your ride. We'll take it from here.</p>
+        </div>
+        <p class="backend-notice" id="booking-backend-notice" role="status" hidden></p>
+
+        <div class="booking-layout">
+          <form class="booking-form" id="booking-form">
+            <div class="form-step">
+              <div class="step-heading"><span class="step-number">01</span><div><h3>Your vehicle</h3><p>What are we working on?</p></div></div>
+              <div class="vehicle-switch" role="group" aria-label="Choose your vehicle type">
+                <button class="vehicle-option is-active" type="button" data-vehicle="car" aria-pressed="true">
+                  <span class="vehicle-icon" aria-hidden="true">▰</span> Car
+                </button>
+                <button class="vehicle-option" type="button" data-vehicle="bike" aria-pressed="false">
+                  <span class="vehicle-icon bike-symbol" aria-hidden="true">◉</span> Bike
+                </button>
+              </div>
+              <label class="field-label" for="vehicle-model">Make &amp; model</label>
+              <input id="vehicle-model" name="vehicleModel" type="text" placeholder="e.g. Honda City, Royal Enfield Classic" required />
+            </div>
+
+            <div class="form-step">
+              <div class="step-heading"><span class="step-number">02</span><div><h3>Choose a service</h3><p>Transparent pricing, no surprises.</p></div></div>
+              <div class="service-options" id="service-options">
+                <label class="service-option is-selected">
+                  <input type="radio" name="service" value="basic" checked />
+                  <span class="service-radio"></span>
+                  <span class="service-option-copy"><strong>Basic service</strong><small>Oil, filters &amp; 20-point check</small></span>
+                  <span class="service-price" data-price="basic">₹1,499</span>
+                </label>
+                <label class="service-option">
+                  <input type="radio" name="service" value="full" />
+                  <span class="service-radio"></span>
+                  <span class="service-option-copy"><strong>Full service</strong><small>Complete care, inside &amp; out</small></span>
+                  <span class="service-price" data-price="full">₹3,499</span>
+                </label>
+                <label class="service-option">
+                  <input type="radio" name="service" value="repair" />
+                  <span class="service-radio"></span>
+                  <span class="service-option-copy"><strong>Repair &amp; inspection</strong><small>We'll diagnose the issue first</small></span>
+                  <span class="service-price" data-price="repair">From ₹499</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-step">
+              <div class="step-heading"><span class="step-number">03</span><div><h3>When &amp; where</h3><p>We'll come to you, wherever suits.</p></div></div>
+              <div class="form-grid">
+                <div>
+                  <label class="field-label" for="service-date">Preferred date</label>
+                  <input id="service-date" name="date" type="date" required />
+                </div>
+                <div>
+                  <label class="field-label" for="service-time">Time slot</label>
+                  <select id="service-time" name="time" required>
+                    <option value="9:00 AM – 12:00 PM">9:00 AM – 12:00 PM</option>
+                    <option value="12:00 PM – 3:00 PM">12:00 PM – 3:00 PM</option>
+                    <option value="3:00 PM – 6:00 PM">3:00 PM – 6:00 PM</option>
+                  </select>
+                </div>
+              </div>
+              <label class="field-label" for="service-address">Service address</label>
+              <input id="service-address" name="address" type="text" placeholder="Flat, street, area, city" autocomplete="street-address" required />
+              <label class="field-label" for="service-pincode">PIN code</label>
+              <input id="service-pincode" name="pincode" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="6-digit PIN code" required />
+            </div>
+
+            <div class="form-step">
+              <div class="step-heading"><span class="step-number">04</span><div><h3>Your details</h3><p>So your mechanic knows who to meet.</p></div></div>
+              <div class="form-grid">
+                <div>
+                  <label class="field-label" for="customer-name">Your name</label>
+                  <input id="customer-name" name="name" type="text" placeholder="Full name" autocomplete="name" required />
+                </div>
+                <div>
+                  <label class="field-label" for="customer-phone">Mobile number</label>
+                  <input id="customer-phone" name="phone" type="tel" inputmode="tel" pattern="[0-9+ ]{10,15}" placeholder="+91 98765 43210" autocomplete="tel" required />
+                </div>
+              </div>
+            </div>
+            <p class="booking-error" id="booking-error" role="alert" hidden></p>
+            <button class="button button-primary submit-booking" type="submit">Confirm booking <span aria-hidden="true">→</span></button>
+            <p class="form-disclaimer" id="booking-disclaimer">No payment now. Requests go to approved mechanics serving your PIN code.</p>
+          </form>
+
+          <aside class="booking-aside">
+            <div class="summary-card">
+              <div class="summary-top"><span class="summary-icon">✳</span><span>YOUR BOOKING, AT A GLANCE</span></div>
+              <h3>Simple, honest<br />vehicle care.</h3>
+              <div class="summary-divider"></div>
+              <div class="summary-line"><span>Vehicle</span><strong id="summary-vehicle">Car</strong></div>
+              <div class="summary-line"><span>Service</span><strong id="summary-service">Basic service</strong></div>
+              <div class="summary-total"><span>Starting from</span><strong id="summary-price">₹1,499</strong></div>
+              <p class="summary-note">Final price may vary after inspection. We always get your approval first.</p>
+              <div class="summary-perks">
+                <div><span class="perk-check">✓</span><span><strong>Free pickup &amp; drop</strong><small>At your home or office</small></span></div>
+                <div><span class="perk-check">✓</span><span><strong>30-day warranty</strong><small>On service &amp; parts</small></span></div>
+                <div><span class="perk-check">✓</span><span><strong>Verified experts</strong><small>Rated 4.9 by customers</small></span></div>
+              </div>
+              <div class="help-note"><span class="help-icon">?</span><span>Need a hand? <a href="tel:+911800123456">Talk to our team</a></span></div>
+            </div>
+            <div class="booking-success" id="booking-success" role="status" aria-live="polite" hidden>
+              <span class="success-icon">✓</span>
+              <div><h3>You're on the list!</h3><p id="success-message">Your booking request is ready.</p><small id="booking-reference"></small></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="services-section" id="services">
+        <div class="section-wrap">
+          <div class="section-heading centered">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> THE GOOD STUFF</div>
+            <h2>Care for every kind<br class="mobile-break" /> of ride<span class="brand-dot">.</span></h2>
+            <p>From routine tune-ups to “what's that sound?” — we've got it.</p>
+          </div>
+          <div class="service-grid">
+            <article class="service-card">
+              <div class="card-icon green-icon">✳</div><span class="card-tag">MOST POPULAR</span>
+              <h3>Regular service</h3><p>Keep your ride smooth, safe, and ready for whatever's next.</p>
+              <a href="#book">Explore service <span aria-hidden="true">↗</span></a>
+              <div class="card-number">01</div>
+            </article>
+            <article class="service-card">
+              <div class="card-icon orange-icon">⚙</div>
+              <h3>Repairs &amp; fixes</h3><p>That mystery noise? Weird warning light? We'll sort it out.</p>
+              <a href="#book">Explore repairs <span aria-hidden="true">↗</span></a>
+              <div class="card-number">02</div>
+            </article>
+            <article class="service-card">
+              <div class="card-icon blue-icon">⌁</div>
+              <h3>Battery &amp; tyres</h3><p>Quick replacements and check-ups to keep you moving.</p>
+              <a href="#book">Explore care <span aria-hidden="true">↗</span></a>
+              <div class="card-number">03</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="how-section section-wrap" id="how-it-works">
+        <div class="how-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> NO FUSS. JUST FIXED.</div>
+          <h2>Three steps.<br />One happy ride<span class="brand-dot">.</span></h2>
+          <p>Car care should fit your life, not the other way around.</p>
+          <a class="button button-dark" href="#book">Get started <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="how-steps">
+          <article class="how-step"><span class="how-step-number">01</span><div><h3>Pick your service</h3><p>Tell us about your vehicle and what it needs. You'll see the price upfront.</p></div><span class="step-arrow">↗</span></article>
+          <article class="how-step"><span class="how-step-number">02</span><div><h3>We come to you</h3><p>Your verified mechanic arrives at the time and place you choose.</p></div><span class="step-arrow">↗</span></article>
+          <article class="how-step"><span class="how-step-number">03</span><div><h3>Back on the road</h3><p>Enjoy quality work, a 30-day warranty, and a ride that's ready to go.</p></div><span class="step-arrow">↗</span></article>
+        </div>
+      </section>
+
+      <section class="trust-section" id="why-online-mechanic">
+        <div class="section-wrap trust-wrap">
+          <div><div class="eyebrow"><span class="eyebrow-dot"></span> THE ONLINE MECHANIC PROMISE</div><h2>Good people.<br />Great work. No guesswork.</h2></div>
+          <div class="trust-stats">
+            <div><strong>2k<span>+</span></strong><small>happy customers</small></div>
+            <div><strong>4.9<span>/5</span></strong><small>average rating</small></div>
+            <div><strong>30<span> days</span></strong><small>service warranty</small></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="brand footer-brand" href="#" aria-label="Online Mechanic home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M20.9 5.2a8.3 8.3 0 0 0-9.6 10.7L4.1 23a3.1 3.1 0 1 0 4.4 4.4l7.1-7.2a8.3 8.3 0 0 0 10.7-9.6l-4.8 4.8-4.7-1.2-1.2-4.7 5.3-4.3Z" fill="currentColor" /></svg></span><span>Online Mechanic<span class="brand-dot">.</span></span></a>
+        <p>Vehicle care that comes to you.<br />More time for the good stuff.</p>
+        <div class="footer-links"><a href="#services">Services</a><a href="#how-it-works">How it works</a><a href="#book">Book a service</a><a href="mechanic.html">Mechanic hub</a><a href="tel:+911800123456">Contact</a></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 Online Mechanic. Made for the road ahead.</span><span>Booking demo — no real service request will be sent.</span></div>
+    </footer>
+  </body>
+</html>

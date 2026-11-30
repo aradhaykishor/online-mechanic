@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f7f4" />
+    <meta name="description" content="Manage mechanic jobs and service requests with the Online Mechanic hub." />
+    <title>Mechanic hub — Online Mechanic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="mechanic.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" defer></script>
+    <script src="supabase-config.js" defer></script>
+    <script src="mechanic.js" defer></script>
+  </head>
+  <body class="mechanic-page">
+    <header class="portal-header">
+      <a class="brand" href="index.html" aria-label="Online Mechanic home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M20.9 5.2a8.3 8.3 0 0 0-9.6 10.7L4.1 23a3.1 3.1 0 1 0 4.4 4.4l7.1-7.2a8.3 8.3 0 0 0 10.7-9.6l-4.8 4.8-4.7-1.2-1.2-4.7 5.3-4.3Z" fill="currentColor" />
+          </svg>
+        </span>
+        <span>Online Mechanic<span class="brand-dot">.</span></span>
+      </a>
+      <div class="portal-title">MECHANIC HUB <span class="demo-badge" id="portal-mode-badge">DEMO</span></div>
+      <div class="portal-profile">
+        <span class="profile-avatar" id="profile-initials" aria-hidden="true">RK</span>
+        <span class="profile-name" id="profile-name">Ravi Kumar</span>
+        <span class="profile-chevron" aria-hidden="true">⌄</span>
+        <button class="portal-signout" id="mechanic-signout" type="button" hidden>Sign out</button>
+      </div>
+    </header>
+
+    <div class="portal-layout">
+      <aside class="portal-sidebar">
+        <span class="sidebar-caption">WORKSPACE</span>
+        <nav class="portal-nav" aria-label="Mechanic navigation">
+          <a class="portal-nav-link is-current" href="#dashboard" aria-current="page"><span class="nav-icon">⌂</span> Overview</a>
+          <a class="portal-nav-link" href="#jobs" data-filter-link="available"><span class="nav-icon">▤</span> Available jobs <span class="nav-count" id="sidebar-available-count">2</span></a>
+          <a class="portal-nav-link" href="#jobs" data-filter-link="active"><span class="nav-icon">◷</span> My jobs <span class="nav-count" id="sidebar-active-count">1</span></a>
+          <a class="portal-nav-link" href="#earnings"><span class="nav-icon">₹</span> Earnings</a>
+        </nav>
+        <div class="sidebar-spacer"></div>
+        <div class="sidebar-help">
+          <span class="help-bubble">?</span>
+          <strong>Need a hand?</strong>
+          <p>Our mechanic support team is here to help.</p>
+          <a href="tel:+911800123456">Call support <span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="back-to-site" href="index.html"><span aria-hidden="true">←</span> Back to Online Mechanic</a>
+      </aside>
+
+      <main class="portal-main" id="dashboard">
+        <section class="backend-setup" id="backend-setup" role="note" hidden>
+          <strong>Connect the shared booking backend.</strong>
+          <p>Set your Supabase project URL and public anon key in <code>supabase-config.js</code>, then run the database setup. Never put a service_role key in browser code.</p>
+          <a href="supabase-schema.sql" download>Download the Supabase schema <span aria-hidden="true">↓</span></a>
+        </section>
+
+        <section class="auth-panel" id="mechanic-auth" aria-labelledby="auth-heading" hidden>
+          <div class="auth-panel-heading">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> MECHANIC ACCESS</div>
+            <h1 id="auth-heading">Sign in or join the network<span class="brand-dot">.</span></h1>
+            <p>Register your service PIN codes so matching customer requests reach you.</p>
+          </div>
+          <p class="auth-message" id="auth-message" role="status" aria-live="polite" hidden></p>
+          <div class="auth-grid">
+            <form class="auth-form" id="mechanic-login-form">
+              <h2>Welcome back</h2>
+              <p>Sign in to see requests for your service areas.</p>
+              <fieldset id="mechanic-login-fields" disabled>
+                <label class="field-label" for="login-email">Email</label>
+                <input id="login-email" name="email" type="email" autocomplete="username" required />
+                <label class="field-label" for="login-password">Password</label>
+                <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+                <button class="button button-primary auth-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+              </fieldset>
+            </form>
+
+            <form class="auth-form" id="mechanic-register-form">
+              <h2>Register as a mechanic</h2>
+              <p>New applications need admin review before accepting work.</p>
+              <fieldset id="mechanic-register-fields" disabled>
+                <label class="field-label" for="register-name">Full name</label>
+                <input id="register-name" name="name" type="text" autocomplete="name" required />
+                <label class="field-label" for="register-phone">Mobile number</label>
+                <input id="register-phone" name="phone" type="tel" inputmode="tel" pattern="[0-9+ ]{10,15}" autocomplete="tel" required />
+                <label class="field-label" for="register-email">Email</label>
+                <input id="register-email" name="email" type="email" autocomplete="email" required />
+                <label class="field-label" for="register-password">Password</label>
+                <input id="register-password" name="password" type="password" minlength="8" autocomplete="new-password" required />
+                <label class="field-label" for="register-postcodes">Service PIN codes</label>
+                <input id="register-postcodes" name="postcodes" type="text" placeholder="560038, 560001" inputmode="numeric" required />
+                <small class="auth-help">Enter one or more six-digit PIN codes, separated by commas.</small>
+                <button class="button button-primary auth-submit" type="submit">Submit for review <span aria-hidden="true">→</span></button>
+              </fieldset>
+            </form>
+          </div>
+        </section>
+
+        <section class="pending-panel" id="mechanic-pending" aria-live="polite" hidden>
+          <span class="pending-icon">◷</span>
+          <h1 id="pending-title">Application under review</h1>
+          <p id="pending-message">Your account must be approved before you can accept service requests.</p>
+        </section>
+
+        <div id="mechanic-dashboard">
+        <section class="portal-welcome">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR MECHANIC WORKSPACE</div>
+            <h1>Good morning, Ravi<span class="brand-dot">.</span></h1>
+            <p id="dashboard-subtitle">Here's what's happening with your jobs today.</p>
+          </div>
+          <div class="availability-wrap">
+            <span class="availability-copy"><strong id="availability-label">Available for jobs</strong><small id="availability-hint">Toggle to pause new requests</small></span>
+            <button class="availability-toggle" id="availability-toggle" type="button" aria-label="Pause availability" aria-pressed="true"><span></span></button>
+          </div>
+        </section>
+
+        <div class="demo-notice" id="demo-notice" role="note">
+          <span class="demo-notice-icon">i</span>
+          <p><strong>Sample dashboard.</strong> Jobs and earnings are demo data. Actions here don't contact customers or save to a service.</p>
+        </div>
+
+        <section class="metric-grid" aria-label="Work summary">
+          <article class="metric-card">
+            <span class="metric-icon metric-icon-green">▤</span>
+            <span class="metric-label">Accepted jobs</span>
+            <strong class="metric-value" id="metric-active">1</strong>
+            <small id="new-request-count">2 new requests waiting</small>
+          </article>
+          <article class="metric-card">
+            <span class="metric-icon metric-icon-orange">✓</span>
+            <span class="metric-label">Completed this week</span>
+            <strong class="metric-value" id="metric-completed">12</strong>
+            <small id="completed-caption">You're doing great work</small>
+          </article>
+          <article class="metric-card" id="earnings">
+            <span class="metric-icon metric-icon-blue">₹</span>
+            <span class="metric-label">Your earnings this week</span>
+            <strong class="metric-value" id="metric-earnings">₹18,650</strong>
+            <small id="earnings-caption">Demo estimate · before deductions</small>
+          </article>
+        </section>
+
+        <div class="portal-content-grid">
+          <section class="jobs-panel" id="jobs">
+            <div class="panel-heading">
+              <div><h2>Today's job board</h2><p>New requests match your approved service PIN codes.</p></div>
+              <span class="today-chip" id="today-chip">TODAY</span>
+            </div>
+            <div class="job-tabs" role="tablist" aria-label="Filter jobs">
+              <button class="job-tab is-active" type="button" role="tab" aria-selected="true" data-job-filter="available">Available <span id="tab-available-count">2</span></button>
+              <button class="job-tab" type="button" role="tab" aria-selected="false" data-job-filter="active">My active jobs <span id="tab-active-count">1</span></button>
+              <button class="job-tab" type="button" role="tab" aria-selected="false" data-job-filter="completed">Completed</button>
+            </div>
+            <div class="job-list" id="job-list" aria-live="polite"></div>
+          </section>
+
+          <aside class="portal-aside">
+            <section class="route-card">
+              <div class="aside-heading"><span class="aside-icon">⌖</span><div><h2>Your day</h2><p>A quick look at today's schedule</p></div></div>
+              <div class="route-summary"><strong id="route-count">1 job accepted</strong><span>·</span><span id="route-nearby-count">2 requests nearby</span></div>
+              <div class="route-timeline" id="route-timeline">
+                <div class="route-item is-next"><span class="route-dot"></span><div><strong>10:00 AM · Full service</strong><small>Honda City · 2.4 km away</small></div></div>
+                <div class="route-item"><span class="route-dot"></span><div><strong>11:30 AM · Basic service</strong><small>Royal Enfield · 3.1 km away</small></div></div>
+                <div class="route-item"><span class="route-dot"></span><div><strong>2:00 PM · Inspection</strong><small>Maruti Swift · Accepted job</small></div></div>
+              </div>
+              <p class="route-footnote" id="route-footnote">Schedule is illustrative sample data.</p>
+            </section>
+
+            <section class="tip-card">
+              <span class="tip-sparkle">✳</span>
+              <span class="tip-label">A LITTLE MECHANIC TIP</span>
+              <h2>Great service gets noticed.</h2>
+              <p>Keep customers in the loop and do a quick quality check before you wrap up a job.</p>
+            </section>
+          </aside>
+        </div>
+        <div class="portal-toast" id="portal-toast" role="status" aria-live="polite" hidden></div>
+        <footer class="portal-footer"><span id="portal-footer-label">Online Mechanic hub · Demo workspace</span><a href="index.html">Customer booking site</a></footer>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
